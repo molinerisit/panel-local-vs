@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Análisis de Rentabilidad</title>
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/navbar.css">
+    <!-- Usamos los estilos del dashboard para los filtros y las tarjetas base -->
+    <link rel="stylesheet" href="../css/dashboard.css"> 
+    <!-- Creamos un archivo nuevo para los estilos específicos de esta página -->
+    <link rel="stylesheet" href="../css/rentabilidad.css">
+</head>
+<body>
+    <div class="container">
+       <!-- ✅ INICIO: BLOQUE DE CARGA SÍNCRONA CON DIAGNÓSTICO AVANZADO -->
+<!-- ✅ INICIO: BLOQUE DE CARGA SÍNCRONA (VERSIÓN FINAL) -->
+<aside id="sidebar-placeholder" class="sidebar"></aside>
+<script>
+    (function() {
+        const placeholder = document.getElementById('sidebar-placeholder');
+        if (placeholder) {
+            try {
+                const request = new XMLHttpRequest();
+                request.open('GET', '_sidebar.html', false); // Síncrono
+                request.send(null);
+                if (request.status === 200 || request.status === 0) {
+                    placeholder.innerHTML = request.responseText;
+                } else {
+                    placeholder.innerHTML = '<p style="color:red;">Error al cargar menú.</p>';
+                }
+            } catch (error) {
+                console.error("Error cargando sidebar:", error);
+            }
+        }
+    })();
+</script>
+<!-- ✅ FIN: BLOQUE DE CARGA SÍNCRONA -->
+<!-- ✅ FIN: BLOQUE DE CARGA SÍNCRONA -->
+
+        <main class="main-content">
+            <header class="main-header">
+                <h1>Análisis de Rentabilidad</h1>
+                <a href="dashboard.html" class="btn btn-secundario">Volver al Dashboard</a>
+            </header>
+
+            <div class="content-body">
+                <!-- Barra de Filtros (reutilizada del dashboard) -->
+                <div class="filter-bar">
+                    <div class="filter-group">
+                        <button class="btn btn-filter active" data-range="today">Hoy</button>
+                        <button class="btn btn-filter" data-range="week">Esta Semana</button>
+                        <button class="btn btn-filter" data-range="month">Este Mes</button>
+                    </div>
+                    <div class="filter-group">
+                        <select id="depto-filter" class="form-control">
+                            <option value="">Todos los Departamentos</option>
+                        </select>
+                        <select id="familia-filter" class="form-control" disabled>
+                            <option value="">Todas las Familias</option>
+                        </select>
+                    </div>
+                    <div class="custom-range">
+                        <input type="date" id="date-from">
+                        <span>-</span>
+                        <input type="date" id="date-to">
+                        <button id="btn-apply-custom" class="btn btn-primario">Aplicar</button>
+                    </div>
+                </div>
+
+                <!-- Grilla de Reportes -->
+                <div class="report-grid">
+                    <div class="report-card ingresos">
+                        <h3>(+) Ingresos y Costos de Venta</h3>
+                        <div class="report-item">
+                            <span>Total Facturado:</span> 
+                            <strong id="rep-total-facturado">$0.00</strong>
+                        </div>
+                        <div class="report-item expense">
+                            <span>(-) Costo Mercadería Vendida (CMV):</span> 
+                            <strong id="rep-cmv">$0.00</strong>
+                        </div>
+                        <hr>
+                        <div class="report-item total">
+                            <span>(=) Ganancia Bruta:</span> 
+                            <strong id="rep-ganancia-bruta">$0.00</strong>
+                        </div>
+                    </div>
+
+                    <div class="report-card egresos">
+                        <h3>(-) Gastos Operativos y Deducciones</h3>
+                        <div class="report-item expense">
+                            <span>Sueldos de Empleados:</span> 
+                            <strong id="rep-sueldos">$0.00</strong>
+                        </div>
+                        <div class="report-item expense">
+                            <span>Gastos Fijos (Servicios, Alquiler...):</span> 
+                            <strong id="rep-gastos-fijos">$0.00</strong>
+                        </div>
+                        <div class="report-item expense">
+                            <span>Compras de Mercadería:</span> 
+                            <strong id="rep-compras-producto">$0.00</strong>
+                        </div>
+                        <hr>
+                        <div class="report-item total">
+                            <span>(=) Total de Gastos Operativos:</span> 
+                            <strong id="rep-total-gastos">$0.00</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tarjeta de Resumen Final -->
+                <div class="summary-card">
+                    <h2>Ganancia Neta Estimada</h2>
+                    <h1 id="rep-ganancia-neta">$0.00</h1>
+                    <p>Este es el dinero que debería quedar después de cubrir todos los costos de venta y gastos operativos del período seleccionado.</p>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="../js/navbar-loader.js"></script>
+    <script src="../js/rentabilidad.js"></script>
+</body>
+</html>
